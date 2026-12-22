@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SecretChat — Room</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="chat-body">
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+
+  <div class="chat-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-area small">
+          <svg width="28" height="28" viewBox="0 0 38 38" fill="none">
+            <rect width="38" height="38" rx="12" fill="url(#lg2)"/>
+            <path d="M10 14h18M10 19h12M10 24h15" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="29" cy="24" r="5" fill="#0ff" opacity="0.9"/>
+            <defs>
+              <linearGradient id="lg2" x1="0" y1="0" x2="38" y2="38">
+                <stop stop-color="#6C63FF"/>
+                <stop offset="1" stop-color="#0ff" stop-opacity="0.8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text sm">Secret<span>Chat</span></span>
+        </div>
+      </div>
+
+      <!-- Room Code Display -->
+      <div class="room-code-box">
+        <div class="rc-label">Room Code</div>
+        <div class="rc-code" id="sidebarCode">------</div>
+        <button class="rc-copy" onclick="copyCode()" title="Copy code">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copy & Share
+        </button>
+        <div class="copy-toast" id="copyToast">✓ Copied!</div>
+      </div>
+
+      <!-- Users -->
+      <div class="users-section">
+        <div class="users-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <span id="userCountLabel">0 online</span>
+        </div>
+        <div class="users-list" id="usersList"></div>
+      </div>
+
+      <!-- Leave -->
+      <button class="btn-leave" onclick="leaveRoom()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Leave Room
+      </button>
+    </aside>
+
+    <!-- Chat Main -->
+    <main class="chat-main">
+      <!-- Top Bar -->
+      <div class="chat-topbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-room">
+          <div class="topbar-dot"></div>
+          <span id="topbarCode">Room: ------</span>
+        </div>
+        <div class="topbar-count" id="topbarCount">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+          <span id="topbarCountNum">0</span>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages-wrap" id="messagesWrap">
+        <div class="chat-welcome" id="chatWelcome">
+          <div class="welcome-icon">🔐</div>
+          <h3>You're in the secret room!</h3>
+          <p>Share your room code with friends to start chatting</p>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="typing-indicator" id="typingIndicator"></div>
+
+      <!-- Input -->
+      <div class="chat-input-area">
+        <div class="input-box">
+          <textarea
+            id="messageInput"
+            placeholder="Type a secret message..."
+            rows="1"
+            onkeydown="handleKey(event)"
+            oninput="handleTyping()"
+          ></textarea>
+          <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+          </button>
+        </div>
+        <div class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

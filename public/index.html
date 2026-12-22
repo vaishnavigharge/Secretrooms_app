@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SecretChat — Private Rooms</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="home-body">
+
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="bg-glow g3"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="home-wrap">
+    <!-- Logo -->
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+          <rect width="38" height="38" rx="12" fill="url(#lg)"/>
+          <path d="M10 14h18M10 19h12M10 24h15" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="29" cy="24" r="5" fill="#0ff" opacity="0.9"/>
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="38" y2="38">
+              <stop stop-color="#6C63FF"/>
+              <stop offset="1" stop-color="#0ff" stop-opacity="0.8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">Secret<span>Chat</span></span>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1 class="hero-title">
+        Private rooms.<br/>
+        <span class="accent">Zero trace.</span>
+      </h1>
+      <p class="hero-sub">Create a secret room, share the code with your friends.<br/>No account. No history. Just you and your squad.</p>
+    </div>
+
+    <!-- Card -->
+    <div class="card" id="mainCard">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" id="tabCreate" onclick="switchTab('create')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+          Create Room
+        </button>
+        <button class="tab" id="tabJoin" onclick="switchTab('join')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          Join Room
+        </button>
+      </div>
+
+      <!-- Create Panel -->
+      <div class="panel active" id="panelCreate">
+        <div class="field">
+          <label>Your Name</label>
+          <input type="text" id="createName" placeholder="Enter your name..." maxlength="20" autocomplete="off"/>
+        </div>
+        <button class="btn-primary" onclick="createRoom()">
+          <span>Create Secret Room</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="hint">A unique 6-digit code will be generated for your room</p>
+      </div>
+
+      <!-- Join Panel -->
+      <div class="panel" id="panelJoin">
+        <div class="field">
+          <label>Your Name</label>
+          <input type="text" id="joinName" placeholder="Enter your name..." maxlength="20" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label>Room Code</label>
+          <input type="text" id="joinCode" placeholder="e.g. AB3X7K" maxlength="6" autocomplete="off" style="text-transform:uppercase;letter-spacing:4px;font-family:'Space Mono',monospace;font-size:1.2rem;"/>
+        </div>
+        <button class="btn-primary" onclick="joinRoom()">
+          <span>Join Room</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="hint">Ask your friend for the 6-letter room code</p>
+      </div>
+
+      <!-- Error -->
+      <div class="error-box" id="errorBox"></div>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+      <div class="feat">
+        <div class="feat-icon">🔐</div>
+        <span>Private Rooms</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">⚡</div>
+        <span>Real-time Chat</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">👻</div>
+        <span>No Account Needed</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🗑️</div>
+        <span>Auto-Delete Rooms</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
